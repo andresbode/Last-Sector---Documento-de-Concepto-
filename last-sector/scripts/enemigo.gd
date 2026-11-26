@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var amplitud: float = 4.0
 @export var frecuencia: float = 2.0
 @export var velocidad: float = 80.0 
+@export var vida: float = 30.0
 
 @onready var cuerpo: Sprite2D = $Cuerpo
 
@@ -27,3 +28,8 @@ func _physics_process(_delta: float) -> void:
 	var direccion := (jugador.global_position - global_position).normalized()
 	velocity = direccion * velocidad
 	move_and_slide()
+
+func recibir_dano(cantidad: float) -> void: 
+	vida -= cantidad
+	if vida <= 0.0:
+		queue_free()
