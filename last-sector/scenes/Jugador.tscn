@@ -7,7 +7,7 @@
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jt5h6"]
 height = 44.0
 
-[node name="Jugador" type="CharacterBody2D" unique_id=33030629]
+[node name="Jugador" type="CharacterBody2D" unique_id=33030629 groups=["jugador"]]
 script = ExtResource("1_vio6t")
 
 [node name="Cuerpo" type="Sprite2D" parent="." unique_id=239431149]
