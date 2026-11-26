@@ -6,6 +6,7 @@
 
 [node name="Pistola" type="Node2D" unique_id=706418453]
 script = ExtResource("1_f2sk0")
+velocidad_bala = 1000.0
 escena_bala = ExtResource("2_a8rts")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=588201408]

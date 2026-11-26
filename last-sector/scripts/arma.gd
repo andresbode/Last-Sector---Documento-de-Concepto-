@@ -21,4 +21,6 @@ func _disparar() -> void:
 	var bala := escena_bala.instantiate()
 	bala.global_position = boca.global_position
 	bala.direccion = (get_global_mouse_position() - boca.global_position).normalized()
+	bala.dano = dano  
+	bala.velocidad = velocidad_bala  
 	get_tree().current_scene.add_child(bala)
