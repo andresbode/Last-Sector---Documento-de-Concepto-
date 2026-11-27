@@ -2,16 +2,21 @@ extends CharacterBody2D
 
 @export var velocidad: float = 250.0
 @export var vida_maxima: float = 100.0
+@export var amplitud_salto: float = 6.0  
+@export var frecuencia_salto: float = 12.0 
 
 @onready var cuerpo: Sprite2D = $Cuerpo
 @onready var pivote: Node2D = $Pivote
 
 var vida: float
+var tiempo_salto: float = 0.0 
+var y_inicial: float = 0.0 
 
 func _ready() -> void: 
 	vida = vida_maxima
+	y_inicial = cuerpo.position.y 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var direccion := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
 	velocity = direccion * velocidad
 
@@ -22,6 +27,13 @@ func _physics_process(_delta: float) -> void:
 	pivote.scale.y = -1.0 if mira_izquierda else 1.0  
 
 	move_and_slide()
+	
+	if velocity.length() > 0.0: 
+		tiempo_salto += delta  
+		cuerpo.position.y = y_inicial - abs(sin(tiempo_salto * frecuencia_salto)) * amplitud_salto  # NUEVA
+	else:  
+		tiempo_salto = 0.0  
+		cuerpo.position.y = y_inicial 
 
 func recibir_dano(cantidad: float) -> void:
 	vida = max(vida - cantidad, 0.0) 

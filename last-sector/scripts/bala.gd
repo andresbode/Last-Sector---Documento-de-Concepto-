@@ -18,6 +18,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("jugador"):  
+		return  
 	if body.has_method("recibir_dano"):
 		body.recibir_dano(dano)
-		queue_free()
+	queue_free()
