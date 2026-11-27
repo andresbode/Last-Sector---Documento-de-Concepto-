@@ -9,7 +9,6 @@ extends Node2D
 
 var tiempo_hasta_disparo: float = 0.0
 
-
 func _process(delta: float) -> void:
 	tiempo_hasta_disparo -= delta
 	if Input.is_action_pressed("disparar") and tiempo_hasta_disparo <= 0.0:
