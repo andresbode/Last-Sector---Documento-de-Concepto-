@@ -9,6 +9,7 @@ radius = 18.027756
 
 [node name="Enemigo" type="CharacterBody2D" unique_id=988021600]
 script = ExtResource("1_g4qoa")
+distancia_ataque = 50.0
 
 [node name="Sombra" type="Sprite2D" parent="." unique_id=1824397568]
 self_modulate = Color(1, 1, 1, 0.64705884)

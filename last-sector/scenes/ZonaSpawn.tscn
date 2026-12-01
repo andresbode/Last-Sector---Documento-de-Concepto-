@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dc0kaooab6owr"]
+
+[ext_resource type="Script" uid="uid://3e8g5rw0u314" path="res://scripts/zona_spawn.gd" id="1_oxfoe"]
+
+[node name="ZonaSpawn" type="Node2D" unique_id=830709460]
+script = ExtResource("1_oxfoe")

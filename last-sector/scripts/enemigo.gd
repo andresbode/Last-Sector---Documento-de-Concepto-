@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var vida: float = 30.0
 @export var dano: float = 10.0  
 @export var cooldown: float = 1.0 
+@export var distancia_ataque: float = 60.0 
 
 @onready var cuerpo: Sprite2D = $Cuerpo
 
@@ -24,20 +25,23 @@ func _process(delta: float) -> void:
 	cuerpo.position.y = y_inicial + sin(tiempo * frecuencia) * amplitud
 
 
-func _physics_process(delta: float) -> void: 
+func _physics_process(delta: float) -> void:
 	if jugador == null:
 		return
-	var direccion := (jugador.global_position - global_position).normalized()
-	velocity = direccion * velocidad
-	move_and_slide()
 
-	tiempo_hasta_golpe -= delta 
-	for i in get_slide_collision_count():  
-		var choque := get_slide_collision(i) 
-		var objeto := choque.get_collider()  
-		if objeto.is_in_group("jugador") and tiempo_hasta_golpe <= 0.0: 
-			objeto.recibir_dano(dano)  
-			tiempo_hasta_golpe = cooldown  
+	tiempo_hasta_golpe -= delta
+	var distancia := global_position.distance_to(jugador.global_position) 
+
+	if distancia > distancia_ataque:  
+		var direccion := (jugador.global_position - global_position).normalized()
+		velocity = direccion * velocidad
+	else:  
+		velocity = Vector2.ZERO
+		if tiempo_hasta_golpe <= 0.0:
+			jugador.recibir_dano(dano)
+			tiempo_hasta_golpe = cooldown
+
+	move_and_slide()
 
 func recibir_dano(cantidad: float) -> void: 
 	vida -= cantidad
