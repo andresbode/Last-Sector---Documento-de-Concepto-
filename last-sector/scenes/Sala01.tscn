@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ddsv6pbm60fin" path="res://assets/imagenes/tilemap_packed.png" id="1_wgq2t"]
 [ext_resource type="PackedScene" uid="uid://dor2t1ff8sx7p" path="res://scenes/Jugador.tscn" id="2_83u4b"]
+[ext_resource type="PackedScene" uid="uid://bvk8m6jibqvlj" path="res://scenes/Fondo.tscn" id="3_235l5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_83u4b"]
 texture = ExtResource("1_wgq2t")
@@ -171,3 +172,5 @@ tile_set = SubResource("TileSet_235l5")
 
 [node name="Jugador" parent="." unique_id=33030629 instance=ExtResource("2_83u4b")]
 position = Vector2(231, 174)
+
+[node name="Fondo" parent="." unique_id=1788825284 instance=ExtResource("3_235l5")]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bvk8m6jibqvlj"]
+
+[ext_resource type="Script" uid="uid://nndug0wxsgrr" path="res://scripts/estrellas.gd" id="1_f8xxh"]
+
+[node name="Fondo" type="CanvasLayer" unique_id=1788825284]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1112695572]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Estrellas" type="Node2D" parent="." unique_id=66617886]
+script = ExtResource("1_f8xxh")
