@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal murio
+
 @export var amplitud: float = 4.0
 @export var frecuencia: float = 2.0
 @export var velocidad: float = 80.0 
@@ -46,4 +48,5 @@ func _physics_process(delta: float) -> void:
 func recibir_dano(cantidad: float) -> void: 
 	vida -= cantidad
 	if vida <= 0.0:
+		murio.emit()
 		queue_free()
