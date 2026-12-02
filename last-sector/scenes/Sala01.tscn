@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://ddsv6pbm60fin" path="res://assets/imagenes/tilemap_packed.png" id="1_wgq2t"]
 [ext_resource type="PackedScene" uid="uid://dc0kaooab6owr" path="res://scenes/ZonaSpawn.tscn" id="2_83u4b"]
 [ext_resource type="PackedScene" uid="uid://c3yrrn6o62eso" path="res://scenes/Enemigo.tscn" id="2_t1y76"]
+[ext_resource type="Script" uid="uid://c6b8vm82er1vc" path="res://scripts/puerta.gd" id="5_glqxm"]
+[ext_resource type="Texture2D" uid="uid://cudna1fk8dnjj" path="res://assets/imagenes/hojaIzq.png" id="5_jceti"]
+[ext_resource type="Texture2D" uid="uid://cr6s6fcsmwq2d" path="res://assets/imagenes/hojaDrc.png" id="6_glqxm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_83u4b"]
 texture = ExtResource("1_wgq2t")
@@ -159,6 +162,9 @@ texture = ExtResource("1_wgq2t")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_83u4b")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jceti"]
+size = Vector2(25.333336, 14)
+
 [node name="Sala01" type="Node2D" unique_id=1235751374]
 script = ExtResource("1_235l5")
 escena_enemigo = ExtResource("2_t1y76")
@@ -176,3 +182,23 @@ tile_set = SubResource("TileSet_235l5")
 [node name="ZonaSpawn" parent="." unique_id=830709460 instance=ExtResource("2_83u4b")]
 position = Vector2(196, 134)
 area = Rect2(0, 0, 800, 400)
+
+[node name="Puerta" type="StaticBody2D" parent="." unique_id=1162446172]
+script = ExtResource("5_glqxm")
+
+[node name="HojaIzquierda" type="Sprite2D" parent="Puerta" unique_id=35296187]
+position = Vector2(266, 72)
+scale = Vector2(3, 3)
+texture = ExtResource("5_jceti")
+
+[node name="HojaDerecha" type="Sprite2D" parent="Puerta" unique_id=1109351638]
+position = Vector2(310, 72)
+scale = Vector2(3, 3)
+texture = ExtResource("6_glqxm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta" unique_id=1375169642]
+position = Vector2(289, 75)
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_jceti")
+
+[connection signal="sala_completada" from="." to="Puerta" method="abrir"]
