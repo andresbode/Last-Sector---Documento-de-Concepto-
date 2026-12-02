@@ -2,7 +2,7 @@ extends Node2D
 
 signal sala_completada
 
-@export var escena_enemigo: PackedScene
+@export var enemigos: Array[PackedScene] = [] 
 @export var oleadas: Array[int] = [3, 5, 8]
 
 @onready var zona_spawn: Node2D = $ZonaSpawn
@@ -19,7 +19,8 @@ func _iniciar_oleada() -> void:
 	var cantidad := oleadas[oleada_actual]
 	enemigos_vivos = cantidad
 	for i in cantidad:
-		var enemigo := escena_enemigo.instantiate()
+		var escena: PackedScene = enemigos.pick_random() 
+		var enemigo := escena.instantiate() 
 		enemigo.global_position = zona_spawn.punto_aleatorio()
 		enemigo.murio.connect(_on_enemigo_murio)
 		add_child(enemigo)

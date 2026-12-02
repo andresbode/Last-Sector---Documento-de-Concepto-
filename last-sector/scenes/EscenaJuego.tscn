@@ -1,14 +1,18 @@
 [gd_scene format=3 uid="uid://bsl3dxq2nnbi1"]
 
+[ext_resource type="Script" uid="uid://cujsqishy6pnb" path="res://scripts/gestor_salas.gd" id="1_q0g6v"]
 [ext_resource type="PackedScene" uid="uid://dor2t1ff8sx7p" path="res://scenes/Jugador.tscn" id="1_x2u7e"]
+[ext_resource type="PackedScene" uid="uid://bgx8i3tm4hfy0" path="res://scenes/Sala02.tscn" id="3_h8agi"]
 [ext_resource type="PackedScene" uid="uid://bvk8m6jibqvlj" path="res://scenes/Fondo.tscn" id="3_q0g6v"]
 [ext_resource type="PackedScene" uid="uid://bywef78eju03s" path="res://scenes/Sala01.tscn" id="4_05t4e"]
 
 [node name="EscenaJuego" type="Control" unique_id=1167107124]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_q0g6v")
+salas = Array[PackedScene]([ExtResource("4_05t4e"), ExtResource("3_h8agi")])
 
-[node name="Sala01" parent="." unique_id=1235751374 instance=ExtResource("4_05t4e")]
+[node name="ContenedorSala" type="Node2D" parent="." unique_id=886524484]
 
 [node name="Jugador" parent="." unique_id=33030629 instance=ExtResource("1_x2u7e")]
 position = Vector2(373, 342)
