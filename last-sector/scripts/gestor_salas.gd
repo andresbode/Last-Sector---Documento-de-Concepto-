@@ -4,11 +4,13 @@ extends Control
 
 @onready var contenedor: Node2D = $ContenedorSala
 @onready var jugador: CharacterBody2D = $Jugador
+@onready var panel_mejoras: CanvasLayer = $PanelMejoras
 
 var indice: int = 0
 
 
 func _ready() -> void:
+	panel_mejoras.mejora_elegida.connect(jugador.aplicar_mejora)
 	_cargar_sala(indice)
 
 
@@ -16,6 +18,8 @@ func _cargar_sala(i: int) -> void:
 	for hijo in contenedor.get_children():
 		contenedor.remove_child(hijo)
 		hijo.queue_free()
+	if i > 0: 
+		panel_mejoras.mostrar() 
 
 	var sala := salas[i].instantiate()
 	contenedor.add_child(sala)

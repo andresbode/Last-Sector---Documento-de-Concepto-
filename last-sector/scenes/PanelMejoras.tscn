@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://jsrlwdmag8i2"]
+
+[ext_resource type="Script" uid="uid://dn1xfktkwxbdv" path="res://scripts/panel_mejoras.gd" id="1_f70f8"]
+
+[node name="PanelMejoras" type="CanvasLayer" unique_id=2051444419]
+process_mode = 3
+script = ExtResource("1_f70f8")
+
+[node name="Control" type="Control" parent="." unique_id=1009747068]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1144778985]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer" unique_id=1306350781]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer/VBoxContainer" unique_id=43517853]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Control/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1334797879]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="Control/PanelContainer/VBoxContainer/HBoxContainer" unique_id=241278553]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+
+[node name="Button3" type="Button" parent="Control/PanelContainer/VBoxContainer/HBoxContainer" unique_id=12292398]
+custom_minimum_size = Vector2(200, 120)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/VBoxContainer" unique_id=1319955856]
+layout_mode = 2
+text = "                                                           Elige una mejora"

@@ -12,6 +12,9 @@ var vida: float
 var tiempo_salto: float = 0.0 
 var y_inicial: float = 0.0 
 var arma_actual: Node2D
+var mult_dano: float = 1.0 
+var mult_cadencia: float = 1.0
+var mult_defensa: float = 1.0 
 
 func _ready() -> void: 
 	vida = vida_maxima
@@ -38,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		cuerpo.position.y = y_inicial 
 
 func recibir_dano(cantidad: float) -> void:
-	vida = max(vida - cantidad, 0.0) 
+	vida = max(vida - cantidad * mult_defensa, 0.0)
 	print("Vida del jugador: ", vida)
 	if vida == 0.0: 
 		_morir()  
@@ -54,3 +57,17 @@ func equipar_arma(escena: PackedScene) -> void:  # NUEVA
 	arma_actual = escena.instantiate()
 	arma_actual.position = posicion
 	pivote.add_child(arma_actual)
+
+func aplicar_mejora(tipo: String) -> void:  
+	match tipo:
+		"velocidad":
+			velocidad *= 1.15
+		"vida":
+			vida_maxima += 20.0
+			vida += 20.0
+		"dano":
+			mult_dano *= 1.2
+		"cadencia":
+			mult_cadencia *= 1.2
+		"defensa":  
+			mult_defensa *= 0.9

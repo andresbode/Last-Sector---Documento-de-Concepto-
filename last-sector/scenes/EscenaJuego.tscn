@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bgx8i3tm4hfy0" path="res://scenes/Sala02.tscn" id="3_h8agi"]
 [ext_resource type="PackedScene" uid="uid://bvk8m6jibqvlj" path="res://scenes/Fondo.tscn" id="3_q0g6v"]
 [ext_resource type="PackedScene" uid="uid://bywef78eju03s" path="res://scenes/Sala01.tscn" id="4_05t4e"]
+[ext_resource type="PackedScene" uid="uid://jsrlwdmag8i2" path="res://scenes/PanelMejoras.tscn" id="6_wssat"]
 
 [node name="EscenaJuego" type="Control" unique_id=1167107124]
 layout_mode = 3
@@ -18,3 +19,5 @@ salas = Array[PackedScene]([ExtResource("4_05t4e"), ExtResource("3_h8agi")])
 position = Vector2(373, 342)
 
 [node name="Fondo" parent="." unique_id=1788825284 instance=ExtResource("3_q0g6v")]
+
+[node name="PanelMejoras" parent="." unique_id=2051444419 instance=ExtResource("6_wssat")]
