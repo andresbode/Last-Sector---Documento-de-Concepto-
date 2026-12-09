@@ -11,10 +11,12 @@ extends CharacterBody2D
 var vida: float
 var tiempo_salto: float = 0.0 
 var y_inicial: float = 0.0 
+var arma_actual: Node2D
 
 func _ready() -> void: 
 	vida = vida_maxima
 	y_inicial = cuerpo.position.y 
+	arma_actual = pivote.get_child(0)
 
 func _physics_process(delta: float) -> void:
 	var direccion := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
@@ -45,3 +47,10 @@ func recibir_dano(cantidad: float) -> void:
 func _morir() -> void:  
 	print("Jugador muerto")  
 	set_physics_process(false)  
+
+func equipar_arma(escena: PackedScene) -> void:  # NUEVA
+	var posicion := arma_actual.position
+	arma_actual.queue_free()
+	arma_actual = escena.instantiate()
+	arma_actual.position = posicion
+	pivote.add_child(arma_actual)

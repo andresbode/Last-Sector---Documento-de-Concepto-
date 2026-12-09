@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://cudna1fk8dnjj" path="res://assets/imagenes/hojaIzq.png" id="6_qjosi"]
 [ext_resource type="Texture2D" uid="uid://cr6s6fcsmwq2d" path="res://assets/imagenes/hojaDrc.png" id="7_547wi"]
 [ext_resource type="Script" uid="uid://lqegpn76pptk" path="res://scripts/zona_salida.gd" id="8_cxvqf"]
+[ext_resource type="PackedScene" uid="uid://csrear73fup35" path="res://scenes/RecogibleArma.tscn" id="10_c6tro"]
+[ext_resource type="PackedScene" uid="uid://dtdtdtifi0srg" path="res://scenes/Revolver.tscn" id="11_qjosi"]
+[ext_resource type="Texture2D" uid="uid://rfwhr8r04ja" path="res://assets/imagenes/revolver.png" id="12_547wi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_83u4b"]
 texture = ExtResource("3_fx0o2")
@@ -217,6 +220,11 @@ shape = SubResource("RectangleShape2D_glqxm")
 
 [node name="PuntoEntrada" type="Marker2D" parent="." unique_id=279743906]
 position = Vector2(287, 557)
+
+[node name="RecogibleArma" parent="." unique_id=607128209 instance=ExtResource("10_c6tro")]
+position = Vector2(237, 244)
+escena_arma = ExtResource("11_qjosi")
+textura = ExtResource("12_547wi")
 
 [connection signal="sala_completada" from="." to="Puerta" method="abrir"]
 [connection signal="body_entered" from="Puerta/ZonaSalida" to="Puerta/ZonaSalida" method="_on_body_entered"]
