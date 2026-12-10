@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b2mmjyan0vs4y"]
+
+[ext_resource type="Script" uid="uid://cblrwtgf3ohm" path="res://scripts/arma.gd" id="1_nbtjm"]
+[ext_resource type="PackedScene" uid="uid://c113s8s42ycyc" path="res://scenes/Bala.tscn" id="2_2ucts"]
+[ext_resource type="Texture2D" uid="uid://covo4m0is2mt2" path="res://assets/imagenes/escopeta.png" id="3_nbtjm"]
+
+[node name="Escopeta" type="Node2D" unique_id=706418453]
+script = ExtResource("1_nbtjm")
+dano = 8.0
+velocidad_bala = 800.0
+cadencia = 0.9
+escena_bala = ExtResource("2_2ucts")
+balas_por_disparo = 5
+dispersion = 30.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=588201408]
+texture = ExtResource("3_nbtjm")
+
+[node name="Boca" type="Marker2D" parent="." unique_id=1979831786]
+position = Vector2(17, -5)
