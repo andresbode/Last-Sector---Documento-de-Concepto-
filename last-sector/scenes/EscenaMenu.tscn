@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://lw5uyqbbqx7h"]
 
 [ext_resource type="Script" uid="uid://bwikkxur8ac6h" path="res://scripts/escena_menu.gd" id="1_qelew"]
+[ext_resource type="PackedScene" uid="uid://bvk8m6jibqvlj" path="res://scenes/Fondo.tscn" id="2_rwc06"]
+[ext_resource type="Texture2D" uid="uid://bqtu4375w3t27" path="res://assets/imagenes/titulo.png" id="3_yw0ey"]
 
 [node name="EscenaMenu" type="Control" unique_id=1094169713]
 layout_mode = 3
@@ -36,6 +38,21 @@ text = "Opciones	"
 [node name="ButtonSalir" type="Button" parent="VBoxContainer" unique_id=65567483]
 layout_mode = 2
 text = "Salir"
+
+[node name="Fondo" parent="." unique_id=1788825284 instance=ExtResource("2_rwc06")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=752413657]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -163.0
+offset_top = 60.0
+offset_right = 163.0
+offset_bottom = 257.0
+grow_horizontal = 2
+texture = ExtResource("3_yw0ey")
+stretch_mode = 5
 
 [connection signal="pressed" from="VBoxContainer/ButtonJugar" to="." method="_on_button_jugar_pressed"]
 [connection signal="pressed" from="VBoxContainer/ButtonOpciones" to="." method="_on_button_opciones_pressed"]

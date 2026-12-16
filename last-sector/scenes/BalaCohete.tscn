@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dexaqn8kvraqx"]
+
+[ext_resource type="Script" uid="uid://df5ltev7ump0" path="res://scripts/bala_cohete.gd" id="1_x5ybe"]
+[ext_resource type="Texture2D" uid="uid://bvgv6xvxgbuxj" path="res://assets/imagenes/BalaCohete.png" id="2_x5ybe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v2pcn"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x5ybe"]
+radius = 30.0
+
+[node name="BalaCohete" type="Area2D" unique_id=1156269687]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_x5ybe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1124616574]
+texture = ExtResource("2_x5ybe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1283117219]
+shape = SubResource("CircleShape2D_v2pcn")
+
+[node name="ZonaExplosion" type="Area2D" parent="." unique_id=1302585395]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaExplosion" unique_id=1999574409]
+shape = SubResource("CircleShape2D_x5ybe")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

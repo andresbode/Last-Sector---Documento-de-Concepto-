@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://boyejwgpn2s66"]
+
+[ext_resource type="Script" uid="uid://cblrwtgf3ohm" path="res://scripts/arma.gd" id="1_px1dl"]
+[ext_resource type="PackedScene" uid="uid://dexaqn8kvraqx" path="res://scenes/BalaCohete.tscn" id="2_px1dl"]
+[ext_resource type="Texture2D" uid="uid://dvep61o88mp8v" path="res://assets/imagenes/bazuca.png" id="3_px1dl"]
+
+[node name="Bazuca" type="Node2D" unique_id=706418453]
+scale = Vector2(1.4, 1.4)
+script = ExtResource("1_px1dl")
+dano = 60.0
+velocidad_bala = 500.0
+cadencia = 1.5
+escena_bala = ExtResource("2_px1dl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=588201408]
+texture = ExtResource("3_px1dl")
+
+[node name="Boca" type="Marker2D" parent="." unique_id=1979831786]
+position = Vector2(15, -1)

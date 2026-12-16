@@ -8,6 +8,7 @@
 height = 44.0
 
 [node name="Jugador" type="CharacterBody2D" unique_id=33030629 groups=["jugador"]]
+motion_mode = 1
 script = ExtResource("1_vio6t")
 
 [node name="Cuerpo" type="Sprite2D" parent="." unique_id=239431149]

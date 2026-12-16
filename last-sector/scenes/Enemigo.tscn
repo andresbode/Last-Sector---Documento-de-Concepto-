@@ -8,7 +8,9 @@
 radius = 18.027756
 
 [node name="Enemigo" type="CharacterBody2D" unique_id=988021600]
+motion_mode = 1
 script = ExtResource("1_g4qoa")
+velocidad = 90.0
 distancia_ataque = 50.0
 
 [node name="Sombra" type="Sprite2D" parent="." unique_id=1824397568]
