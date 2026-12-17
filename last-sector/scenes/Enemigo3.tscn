@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c8y8ea8v4typ6" path="res://assets/imagenes/Enemigo3.png" id="3_bjwep"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4yhfv"]
-radius = 18.027756
+radius = 13.0
 
 [node name="Enemigo3" type="CharacterBody2D" unique_id=988021600]
 motion_mode = 1
@@ -27,3 +27,5 @@ texture = ExtResource("3_bjwep")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2082910581]
 shape = SubResource("CircleShape2D_4yhfv")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=976299311]

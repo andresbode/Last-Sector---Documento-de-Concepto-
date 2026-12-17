@@ -11,6 +11,7 @@ signal murio
 @export var distancia_ataque: float = 60.0 
 
 @onready var cuerpo: Sprite2D = $Cuerpo
+@onready var agente: NavigationAgent2D = $NavigationAgent2D
 
 var tiempo: float = 0.0
 var y_inicial: float = 0.0
@@ -36,7 +37,9 @@ func _physics_process(delta: float) -> void:
 	var distancia := global_position.distance_to(jugador.global_position) 
 
 	if distancia > distancia_ataque:  
-		var direccion := (jugador.global_position - global_position).normalized()
+		agente.target_position = jugador.global_position 
+		var siguiente := agente.get_next_path_position()  
+		var direccion := (siguiente - global_position).normalized() 
 		velocity = direccion * velocidad
 	else:  
 		velocity = Vector2.ZERO
