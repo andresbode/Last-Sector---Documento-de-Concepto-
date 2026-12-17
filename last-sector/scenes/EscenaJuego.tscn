@@ -5,13 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://bgx8i3tm4hfy0" path="res://scenes/Sala02.tscn" id="3_h8agi"]
 [ext_resource type="PackedScene" uid="uid://bvk8m6jibqvlj" path="res://scenes/Fondo.tscn" id="3_q0g6v"]
 [ext_resource type="PackedScene" uid="uid://bywef78eju03s" path="res://scenes/Sala01.tscn" id="4_05t4e"]
+[ext_resource type="PackedScene" uid="uid://cdohjfpmb512u" path="res://scenes/Sala03.tscn" id="4_incip"]
 [ext_resource type="PackedScene" uid="uid://jsrlwdmag8i2" path="res://scenes/PanelMejoras.tscn" id="6_wssat"]
 
 [node name="EscenaJuego" type="Control" unique_id=1167107124]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_q0g6v")
-salas = Array[PackedScene]([ExtResource("4_05t4e"), ExtResource("3_h8agi")])
+salas = Array[PackedScene]([ExtResource("4_05t4e"), ExtResource("3_h8agi"), ExtResource("4_incip")])
 
 [node name="ContenedorSala" type="Node2D" parent="." unique_id=886524484]
 

@@ -16,6 +16,7 @@ var tiempo: float = 0.0
 var y_inicial: float = 0.0
 var jugador: Node2D  
 var tiempo_hasta_golpe: float = 0.0 
+var muerto: bool = false
 
 func _ready() -> void:
 	y_inicial = cuerpo.position.y
@@ -45,8 +46,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func recibir_dano(cantidad: float) -> void: 
+func recibir_dano(cantidad: float) -> void:
+	if muerto:  
+		return 
 	vida -= cantidad
 	if vida <= 0.0:
+		muerto = true 
 		murio.emit()
 		queue_free()

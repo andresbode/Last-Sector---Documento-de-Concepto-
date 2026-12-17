@@ -176,7 +176,7 @@ size = Vector2(60, 20)
 [node name="Sala02" type="Node2D" unique_id=1235751374]
 script = ExtResource("1_ejtst")
 enemigos = Array[PackedScene]([ExtResource("2_mves4"), ExtResource("3_mves4")])
-oleadas = Array[int]([3, 5, 0])
+oleadas = Array[int]([4, 6, 9])
 
 [node name="Piso" type="TileMapLayer" parent="." unique_id=58117105]
 scale = Vector2(3, 3)
@@ -211,7 +211,7 @@ position = Vector2(289, 75)
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_jceti")
 
-[node name="ZonaSalida" type="Area2D" parent="Puerta" unique_id=902677070]
+[node name="ZonaSalida" type="Area2D" parent="Puerta" unique_id=902677070 groups=["salida"]]
 script = ExtResource("8_cxvqf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Puerta/ZonaSalida" unique_id=132265715]
